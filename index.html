@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laporan Iklan</title>
-<meta name="claude:search" content="Alat laporan iklan untuk freelancer dan agensi kecil. Unggah file CSV dari Meta Ads, TikTok Ads, Google Ads, Shopee Ads, atau Tokopedia, lalu halaman menghitung biaya per hasil, ROAS, dan peringkat kampanye, dan membuat ringkasan siap kirim ke klien lewat WhatsApp. Bisa digabung dari banyak platform, dengan tautan laporan untuk klien.">
+<meta name="claude:search" content="Alat laporan iklan untuk freelancer dan agensi kecil. Unggah file CSV dari Meta Ads, TikTok Ads, Google Ads, Shopee Ads, atau Tokopedia, lalu halaman menghitung biaya per hasil, ROAS, untung bersih, tren antar periode, dan membuat ringkasan siap kirim ke klien lewat WhatsApp. Bisa digabung dari banyak platform, dengan tautan laporan untuk klien.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
 <style>
 :root{--bg:#f2f1fa;--surf:#fff;--ink:#1b1646;--mut:#625f85;--line:#dedcf0;--brand:#4b2fd6;--brand2:#8a6cff;--sun:#ffc83d;--good:#0a8f86;--warn:#b86200;--bad:#c2331f;--tint1:#ece9ff;--tint2:#fff3d1;--tint3:#dff5f2;--tint4:#ffe6e1;--topbg:#1b1646;
@@ -28,14 +28,15 @@ main{max-width:920px;margin:-52px auto 0;padding:0 18px 72px;position:relative;z
 .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:700}
 input[type=text],input[type=password],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-input[type=text]:focus,input[type=password]:focus,select:focus{border-color:var(--brand)}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--brand)}
 .drop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:18px;border:2px dashed var(--brand2);border-radius:12px;background:var(--tint1)}
 input[type=file]{font:inherit;max-width:100%}
 input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-right:12px;padding:10px 16px;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer}
 button{font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--brand);color:#fff;cursor:pointer;transition:transform .12s}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default}
 button.alt{background:var(--sun);color:#1b1646}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #msg{margin:10px 0 0;font-size:14px;color:var(--bad);min-height:1.2em;font-weight:500}
 .hint{font-size:13px;color:var(--mut);margin:10px 0 0}
 .hero{margin-top:26px;padding:26px 24px 8px;background:var(--surf);border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:14px;box-shadow:0 14px 40px -18px rgba(27,22,70,.35)}
@@ -46,9 +47,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .row div:nth-child(1){background:var(--tint1)}.row div:nth-child(2){background:var(--tint3)}.row div:nth-child(3){background:var(--tint2)}.row div:nth-child(4){background:var(--tint4)}
 .row b{display:block;font-size:21px;font-weight:800;line-height:1.2}
 .row span{font-size:12.5px;color:var(--mut)}
+.row.solo{margin:0 0 4px}
+.up{color:var(--good)}.dn{color:var(--bad)}
 h2{font-size:22px;margin:38px 0 14px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:8px;height:24px;border-radius:4px;background:linear-gradient(var(--brand),var(--sun))}
 .rank{display:grid;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rank .ttl{font-weight:800;font-size:14px;margin:0}
 .rk{display:grid;grid-template-columns:minmax(110px,230px) 1fr auto;gap:14px;align-items:center;font-size:14px}
 .rk .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .rk .t{height:16px;background:var(--tint1);border-radius:999px;overflow:hidden}
@@ -64,6 +68,7 @@ th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);whi
 th:first-child,td:first-child{text-align:left;white-space:normal}
 th{font-weight:700;color:var(--mut);font-size:13px;background:var(--tint1)}
 tbody tr:last-child td{border-bottom:0;background:var(--tint2)}
+td.dn{font-weight:700}
 .ins{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ins li{position:relative;margin:0;padding:14px 16px 14px 56px;border-radius:12px;max-width:none;color:var(--ink)}
 .ins li::before{position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
@@ -72,6 +77,7 @@ tbody tr:last-child td{border-bottom:0;background:var(--tint2)}
 .ins li.er{background:var(--tint4)}.ins li.er::before{content:"✕";background:var(--bad)}
 .ins li:not(.ok):not(.wr):not(.er){background:var(--tint1)}
 textarea{width:100%;min-height:200px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);font:14px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+textarea#note{min-height:64px;padding:10px 12px;background:var(--bg);border-radius:10px}
 .acts{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .hide{display:none}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding:10px 16px;background:var(--surf);border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:500}
@@ -80,13 +86,24 @@ textarea{width:100%;min-height:200px;padding:14px;border:1.5px solid var(--line)
 .hrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 .hrow:last-child{border-bottom:0}
 .hb{display:flex;gap:8px;flex-wrap:wrap}.hb button{padding:7px 12px;font-size:13px}
-.pubmode #up,.pubmode #auth,.pubmode #bar,.pubmode #hist,.pubmode #save,.pubmode #sl,.pubmode .steps{display:none!important}
+.tplrow{display:flex;gap:10px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
+.tplrow label{margin:0}.tplrow select{width:auto;padding:8px 12px}
+.expr{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.expr label{margin:0}.expr select{width:auto;padding:8px 12px}
+#chead{display:none;margin:0 0 6px}
+#chead b{font-family:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;font-size:22px}
+#chead div{font-size:13px;color:var(--mut)}
+#notev{margin-top:16px}
+#notev b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+body.snap #chead{display:block}
+body.snap .hero .big{color:#4b2fd6;background:none;-webkit-text-fill-color:#4b2fd6}
+.pubmode #up,.pubmode #auth,.pubmode #bar,.pubmode #hist,.pubmode #clsec,.pubmode #save,.pubmode #sl,.pubmode #wa,.pubmode #tplw,.pubmode .steps{display:none!important}
 @media (max-width:640px){.authrow{grid-template-columns:1fr}.deco{display:none}.setup{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.rk{grid-template-columns:1fr auto}.rk .t{grid-column:1/3;order:3}.top{padding-bottom:76px}}
-@media print{.noprint,.top{display:none!important}main{margin-top:0}body{background:#fff;color:#000}:root{--bg:#fff;--surf:#fff;--ink:#000;--mut:#444;--line:#bbb}.hero,.rank,.tw{box-shadow:none}.hero .big{color:#4b2fd6;background:none}}
+@media print{.noprint,.top{display:none!important}#chead{display:block}main{margin-top:0}body{background:#fff;color:#000}:root{--bg:#fff;--surf:#fff;--ink:#000;--mut:#444;--line:#bbb}.hero,.rank,.tw{box-shadow:none}.hero .big{color:#4b2fd6;background:none;-webkit-text-fill-color:#4b2fd6}}
 </style>
 </head>
 <body>
-<header class="top"><svg class="deco" aria-hidden="true" viewBox="0 0 300 200"><rect x="14" y="128" width="34" height="58" rx="8" fill="#8a6cff"/><rect x="62" y="98" width="34" height="88" rx="8" fill="#8a6cff"/><rect x="110" y="112" width="34" height="74" rx="8" fill="#8a6cff"/><rect x="158" y="64" width="34" height="122" rx="8" fill="#ffc83d"/><rect x="206" y="34" width="34" height="152" rx="8" fill="#ffc83d"/><path d="M31 110 L79 80 L127 94 L175 46 L223 16 L262 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="8" r="8" fill="#fff"/></svg><div class="in"><h1>Laporan iklan yang siap kirim ke klien</h1><p class="sub">Unggah CSV dari Meta, TikTok, Google, Shopee, atau Tokopedia. Biaya per hasil, ROAS, kampanye terbaik, dan ringkasan WhatsApp langsung jadi. Data diproses di browsermu. Baru tersimpan di server kalau kamu masuk dan menekan Simpan laporan.</p><ol class="steps"><li><b>1</b>Ekspor CSV</li><li><b>2</b>Unggah di sini</li><li><b>3</b>Kirim ke klien</li></ol></div></header>
+<header class="top"><svg class="deco" aria-hidden="true" viewBox="0 0 300 200"><rect x="14" y="128" width="34" height="58" rx="8" fill="#8a6cff"/><rect x="62" y="98" width="34" height="88" rx="8" fill="#8a6cff"/><rect x="110" y="112" width="34" height="74" rx="8" fill="#8a6cff"/><rect x="158" y="64" width="34" height="122" rx="8" fill="#ffc83d"/><rect x="206" y="34" width="34" height="152" rx="8" fill="#ffc83d"/><path d="M31 110 L79 80 L127 94 L175 46 L223 16 L262 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="8" r="8" fill="#fff"/></svg><div class="in"><h1>Laporan iklan yang siap kirim ke klien</h1><p class="sub">Unggah CSV dari Meta, TikTok, Google, Shopee, atau Tokopedia. Biaya per hasil, ROAS, untung bersih, tren antar periode, dan ringkasan WhatsApp langsung jadi. CSV diproses di browsermu. Data baru tersimpan di server kalau kamu masuk dan menekan Simpan laporan.</p><ol class="steps"><li><b>1</b>Ekspor CSV</li><li><b>2</b>Unggah di sini</li><li><b>3</b>Kirim ke klien</li></ol></div></header>
 <main>
 
 <div id="bar" class="bar noprint hide"></div>
@@ -98,44 +115,67 @@ textarea{width:100%;min-height:200px;padding:14px;border:1.5px solid var(--line)
 <div><label for="klien">Nama klien</label><input type="text" id="klien" placeholder="Contoh: Toko Atap Jaya" autocomplete="off"></div>
 <div><label for="periode">Periode</label><input type="text" id="periode" placeholder="Contoh: 1–7 Desember 2026" autocomplete="off"></div>
 </div>
+<div class="setup">
+<div><label for="agensi">Nama agensi atau brand kamu (tampil di laporan)</label><input type="text" id="agensi" placeholder="Contoh: Studio Iklan Jaya" autocomplete="off"></div>
+<div><label for="tcpr">Target biaya per hasil (Rp)</label><input type="text" id="tcpr" inputmode="numeric" placeholder="Contoh: 8000, kosongkan kalau belum ada" autocomplete="off"></div>
+</div>
+<div class="setup">
+<div><label for="marg">Margin produk (%), untuk hitung untung bersih</label><input type="text" id="marg" inputmode="decimal" placeholder="Contoh: 40, kosongkan kalau belum tahu" autocomplete="off"></div>
+<div><label for="note">Catatan untuk klien (opsional)</label><textarea id="note" placeholder="Contoh: kampanye X dimatikan tanggal 5, budget naik tanggal 6"></textarea></div>
+</div>
 <div class="setup"><div><label for="plat">Platform file yang diunggah</label><select id="plat"><option value="auto">Deteksi otomatis</option><option>Meta Ads</option><option>TikTok Ads</option><option>Google Ads</option><option>Shopee Ads</option><option>Tokopedia</option><option>Lainnya</option></select></div><div><label>File yang sudah dimasukkan</label><div class="hint" id="files" style="margin:8px 0 0">Belum ada file</div></div></div>
 <div class="drop" id="drop">
 <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" multiple aria-label="Pilih file CSV">
 <button class="alt" id="demo" type="button">Coba dengan data contoh</button><button class="alt" id="clr" type="button">Kosongkan</button>
 </div>
 <p id="msg" role="alert"></p>
-<p class="hint">Ekspor laporan per kampanye dari platform iklanmu (Meta Ads Manager, TikTok Ads, Google Ads, Shopee Ads, atau TopAds Tokopedia). Pilih platformnya, atau biarkan terdeteksi otomatis. Boleh unggah beberapa file dari platform berbeda, nanti digabung jadi satu laporan. Kolom yang dikenali: nama kampanye, biaya, tayangan, klik, hasil (chat, pesanan, konversi), dan omzet. Format bahasa Indonesia dan Inggris sama-sama bisa.</p>
+<p class="hint">Ekspor laporan per kampanye dari platform iklanmu (Meta Ads Manager, TikTok Ads, Google Ads, Shopee Ads, atau TopAds Tokopedia). Pilih platformnya, atau biarkan terdeteksi otomatis. Boleh unggah beberapa file dari platform berbeda, nanti digabung jadi satu laporan. Kolom yang dikenali: nama kampanye, biaya, tayangan, klik, hasil (chat, pesanan, konversi), dan omzet. Format bahasa Indonesia dan Inggris sama-sama bisa. Target, margin, dan perbandingan dengan periode sebelumnya tersimpan per klien kalau kamu masuk.</p>
 </section>
 
 <div id="out" class="hide">
+<div id="cap">
+<div id="chead"></div>
 <div class="hero">
 <div class="big" id="cpr">–</div>
 <div class="lab" id="cprl">biaya rata-rata per hasil</div>
 <div class="row" id="kpi"></div>
 </div>
+<div id="notev" class="panel hide"></div>
+
+<div id="cmpsec" class="hide"><h2>Dibanding periode sebelumnya</h2><div class="row solo" id="cmp"></div></div>
+<div id="prsec" class="hide"><h2>Untung bersih</h2><div class="row solo" id="pr"></div></div>
 
 <div id="psec" class="hide"><h2>Per platform</h2><div class="tw"><table><thead><tr><th>Platform</th><th>Biaya</th><th>Hasil</th><th>Biaya/hasil</th><th>ROAS</th></tr></thead><tbody id="pt"></tbody></table></div></div>
 <h2>Peringkat kampanye berdasarkan biaya per hasil</h2>
 <div class="rank" id="rank"></div>
+
+<div id="trsec" class="hide"><h2>Tren antar periode</h2><div class="rank" id="tr"></div></div>
 
 <h2>Rincian kampanye</h2>
 <div class="tw"><table><thead><tr><th>Kampanye</th><th>Platform</th><th>Biaya</th><th>Hasil</th><th>Biaya/hasil</th><th>ROAS</th><th>CTR</th></tr></thead><tbody id="tb"></tbody></table></div>
 
 <h2>Catatan otomatis</h2>
 <ul class="ins" id="ins"></ul>
+</div>
 
 <h2>Ringkasan untuk klien</h2>
+<div class="tplrow noprint" id="tplw"><label for="tpl">Gaya pesan</label><select id="tpl"><option value="formal">Formal</option><option value="santai">Santai</option><option value="en">English</option></select></div>
 <textarea id="sum" aria-label="Ringkasan laporan"></textarea>
 <div class="acts noprint">
-<button id="copy" type="button">Salin ringkasan</button><button id="save" type="button" class="alt">Simpan laporan</button>
+<button id="copy" type="button">Salin ringkasan</button><button id="wa" type="button" class="alt">Kirim lewat WhatsApp</button><button id="save" type="button" class="alt">Simpan laporan</button>
 <span class="hint" id="cm"></span><span class="hint" id="sl"></span>
 </div>
-<p class="hint noprint">Untuk PDF, pakai menu Export → PDF di halaman artifact ini.</p>
+<div class="acts noprint"><button id="pdf" type="button">Unduh PDF</button><button id="png" type="button">Unduh gambar</button><span class="hint" id="xm"></span></div>
+<p class="hint noprint">PDF: klik Unduh PDF, lalu di dialog cetak pilih Simpan sebagai PDF. Bagian ringkasan dan tombol tidak ikut tercetak.</p>
 </div>
-<section id="hist" class="noprint hide"><h2>Laporan tersimpan</h2><div class="rank" id="hl"></div><p class="hint" id="hs"></p></section>
+<section id="clsec" class="noprint hide"><h2>Klien</h2><div class="rank" id="cll"></div></section>
+<section id="hist" class="noprint hide"><h2>Laporan tersimpan</h2>
+<div class="expr"><label for="exp">Masa berlaku tautan baru</label><select id="exp"><option value="7">7 hari</option><option value="30" selected>30 hari</option><option value="90">90 hari</option><option value="0">Tanpa batas</option></select></div>
+<div class="rank" id="hl"></div><p class="hint" id="hs"></p></section>
 <datalist id="cl"></datalist>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -146,7 +186,7 @@ reach:['reach','jangkauan'],
 clicks:['link clicks','klik tautan','clicks','klik','jumlah klik','clicks (all)','klik (semua)','click'],
 res:['messaging conversations started','percakapan pesan dimulai','results','hasil','conversions','konversi','total complete payment','purchases','pembelian','pesanan','jumlah pesanan','orders','produk terjual','terjual','items sold'],
 rev:['purchase conversion value','nilai konversi pembelian','conv. value','conversion value','total conversion value','gross revenue','gmv','omzet penjualan','omzet','omset penjualan','omset','penjualan','total penjualan','pendapatan','revenue','sales','nilai penjualan']};
-var ALL=[],FL=[];
+var ALL=[],FL=[],HIST=[];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rp(n){return 'Rp'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function nf(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -185,24 +225,68 @@ r.slice(hi+1).forEach(function(c){var n=(c[ix.name]||'').trim();if(!n||/^total|^
 out.push({n:n,plat:plat,spend:g(c,'spend'),impr:g(c,'impr'),reach:g(c,'reach'),clicks:g(c,'clicks'),res:g(c,'res'),rev:g(c,'rev')})});
 if(!out.length)throw new Error('Tidak ada baris kampanye yang terbaca.');
 return {rows:out,plat:plat}}
-function render(d){var R=d.rows,T={spend:0,impr:0,clicks:0,res:0,rev:0},P={};
+
+/* ===== Teks ringkasan per gaya pesan ===== */
+var TX={
+formal:{h:function(k,p){return 'Laporan iklan – '+k+(p?' ('+p+')':'')},sp:'Biaya iklan',rs:'Hasil',avg:'rata-rata',per:'per hasil',rv:'Omzet dari iklan',im:'Tayangan',pl:'Per platform:',bs:'biaya',hs:'hasil',bt:'Kampanye terbaik',fx:'Perlu diperbaiki',nr:'Tanpa hasil',pv:'Dibanding periode sebelumnya',up:'naik',dn:'turun',cpr:'biaya per hasil',pf:'Estimasi untung bersih',be:'Break-even ROAS',tg:'Target biaya per hasil',ok:'tercapai',no:'belum tercapai',nt:'Catatan',nx:'Rencana berikutnya: tambah budget ke kampanye terbaik dan perbaiki atau hentikan yang tidak efisien.',by:function(a){return a?'Salam,\n'+a:''}},
+santai:{h:function(k,p){return 'Halo, ini laporan iklan '+k+(p?' ('+p+')':'')+':'},sp:'Biaya iklan',rs:'Hasil',avg:'rata-rata',per:'per hasil',rv:'Omzet dari iklan',im:'Tayangan',pl:'Per platform:',bs:'biaya',hs:'hasil',bt:'Yang paling jago',fx:'Yang perlu dibenahi',nr:'Belum ada hasil',pv:'Dibanding periode lalu',up:'naik',dn:'turun',cpr:'biaya per hasil',pf:'Perkiraan untung bersih',be:'ROAS minimal biar tidak rugi',tg:'Target biaya per hasil',ok:'tercapai',no:'belum tercapai',nt:'Catatan',nx:'Rencana kami: tambah budget ke yang paling jago, yang boros kita benahi atau hentikan ya.',by:function(a){return a?'Terima kasih,\n'+a:''}},
+en:{h:function(k,p){return 'Ad report – '+k+(p?' ('+p+')':'')},sp:'Ad spend',rs:'Results',avg:'average',per:'per result',rv:'Revenue from ads',im:'Impressions',pl:'By platform:',bs:'spend',hs:'results',bt:'Best campaign',fx:'Needs work',nr:'No results',pv:'Vs previous period',up:'up',dn:'down',cpr:'cost per result',pf:'Estimated net profit',be:'Break-even ROAS',tg:'Cost per result target',ok:'met',no:'not met',nt:'Notes',nx:'Next steps: move budget to the best campaign and fix or stop the inefficient ones.',by:function(a){return a?'Best regards,\n'+a:''}}};
+
+function chg(c,p){return (p>0&&c!=null)?(c-p)/p*100:null}
+function dlt(cur,prv,lowGood){var c=chg(cur,prv);if(c==null)return {t:'–',c:''};if(Math.abs(c)<0.05)return {t:'0%',c:''};
+var up=c>0,good=lowGood==null?null:(lowGood?!up:up);return {t:(up?'▲ ':'▼ ')+pc(Math.abs(c),1)+'%',c:good==null?'':(good?'up':'dn'),up:up}}
+
+function render(d){var R=d.rows,H=d.hist||[],T={spend:0,impr:0,clicks:0,res:0,rev:0},P={};
 R.forEach(function(x){T.spend+=x.spend;T.impr+=x.impr;T.clicks+=x.clicks;T.res+=x.res;T.rev+=x.rev;
 x.cpr=x.res>0?x.spend/x.res:null;x.ctr=x.impr>0?x.clicks/x.impr*100:null;x.roas=(x.rev>0&&x.spend>0)?x.rev/x.spend:null;
 var p=P[x.plat]||(P[x.plat]={spend:0,res:0,rev:0});p.spend+=x.spend;p.res+=x.res;p.rev+=x.rev});
 var hasImp=T.impr>0,hasRev=T.rev>0,PK=Object.keys(P).sort(function(a,b){return P[b].spend-P[a].spend}),multi=PK.length>1;
 var cpr=T.res>0?T.spend/T.res:null,ctr=hasImp?T.clicks/T.impr*100:null,roas=(hasRev&&T.spend>0)?T.rev/T.spend:null;
+var kl=$('klien').value.trim()||'Klien',pr=$('periode').value.trim(),ag=$('agensi').value.trim(),nt=$('note').value.trim();
+var tg=Math.round(num($('tcpr').value)),mg=Math.min(100,Math.max(0,num($('marg').value)));
+var prev=H.length?H[H.length-1]:null,pCpr=prev&&prev.res>0?prev.spend/prev.res:null,pRoas=prev&&prev.rev>0&&prev.spend>0?prev.rev/prev.spend:null;
+var gross=(mg>0&&hasRev)?T.rev*mg/100:null,net=gross!=null?gross-T.spend:null,be=mg>0?100/mg:null;
+
+$('chead').innerHTML='<b>'+esc((ag?ag+' · ':'')+'Laporan iklan '+kl)+'</b><div>'+esc(pr)+'</div>';
 $('cpr').textContent=cpr?rp(cpr):'–';
-$('cprl').textContent=cpr?'biaya rata-rata per hasil ('+nf(T.res)+' hasil dari '+rp(T.spend)+')'+(roas?', ROAS '+pc(roas)+'x':''):'belum ada hasil tercatat pada periode ini';
+$('cprl').textContent=cpr?'biaya rata-rata per hasil ('+nf(T.res)+' hasil dari '+rp(T.spend)+')'+(roas?', ROAS '+pc(roas)+'x':'')+(tg>0?(cpr<=tg?', target '+rp(tg)+' tercapai':', di atas target '+rp(tg)):''):'belum ada hasil tercatat pada periode ini';
 var k=[[rp(T.spend),'Biaya iklan'],[nf(T.res),'Hasil (chat, pesanan, konversi)'],hasRev?[pc(roas)+'x','ROAS (omzet '+rp(T.rev)+')']:[hasImp?nf(T.impr):'–','Tayangan'],[ctr!=null?pc(ctr)+'%':'–','CTR']];
 $('kpi').innerHTML=k.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+$('notev').classList.toggle('hide',!nt);$('notev').innerHTML=nt?'<b>Catatan</b>'+esc(nt).replace(/\n/g,'<br>'):'';
+
+/* perbandingan dengan periode sebelumnya */
+var hasCmp=!!(prev&&(prev.spend>0||prev.res>0));
+$('cmpsec').classList.toggle('hide',!hasCmp);
+if(hasCmp){var c1=dlt(T.spend,prev.spend,null),c2=dlt(T.res,prev.res,false),c3=dlt(cpr,pCpr,true),c4=dlt(roas,pRoas,false);
+var cc=[[c1,'Biaya iklan ('+rp(prev.spend)+' → '+rp(T.spend)+')'],[c2,'Hasil ('+nf(prev.res)+' → '+nf(T.res)+')']];
+if(cpr&&pCpr)cc.push([c3,'Biaya per hasil ('+rp(pCpr)+' → '+rp(cpr)+')']);
+if(roas&&pRoas)cc.push([c4,'ROAS ('+pc(pRoas)+'x → '+pc(roas)+'x)']);
+$('cmp').innerHTML=cc.map(function(x){return '<div><b class="'+x[0].c+'">'+esc(x[0].t)+'</b><span>'+esc(x[1])+'</span></div>'}).join('')}
+
+/* untung bersih */
+$('prsec').classList.toggle('hide',gross==null);
+if(gross!=null){$('pr').innerHTML=[['<b>'+rp(T.rev)+'</b>','Omzet dari iklan'],['<b>'+rp(gross)+'</b>','Laba kotor (margin '+pc(mg,1)+'%)'],'<div><b class="'+(net>=0?'up':'dn')+'">'+(net<0?'-':'')+rp(Math.abs(net))+'</b><span>Untung bersih setelah biaya iklan</span></div>','<div><b>'+pc(be)+'x</b><span>Break-even ROAS (sekarang '+pc(roas)+'x)</span></div>'].map(function(x){return typeof x==='string'?x:'<div>'+x[0]+'<span>'+esc(x[1])+'</span></div>'}).join('')}
+
 $('psec').classList.toggle('hide',!multi);
 $('pt').innerHTML=PK.map(function(n){var q=P[n];return '<tr><td>'+esc(n)+'</td><td>'+rp(q.spend)+'</td><td>'+nf(q.res)+'</td><td>'+(q.res>0?rp(q.spend/q.res):'–')+'</td><td>'+(q.rev>0&&q.spend>0?pc(q.rev/q.spend)+'x':'–')+'</td></tr>'}).join('');
 var w=R.filter(function(x){return x.cpr}).sort(function(a,b){return a.cpr-b.cpr}),mx=w.length?w[w.length-1].cpr:1;
 function lb(x){return multi?x.n+' ('+x.plat+')':x.n}
 $('rank').innerHTML=w.length?w.map(function(x,i){var c=i===0&&w.length>1?' best':(i===w.length-1&&w.length>2?' bad':'');
 return '<div class="rk'+c+'"><span class="n" title="'+esc(lb(x))+'">'+esc(lb(x))+'</span><span class="t"><i style="width:'+Math.max(3,x.cpr/mx*100)+'%"></i></span><span class="v">'+rp(x.cpr)+'</span></div>'}).join(''):'<p class="hint">Tidak ada kampanye dengan hasil.</p>';
-$('tb').innerHTML=R.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.plat)+'</td><td>'+rp(x.spend)+'</td><td>'+nf(x.res)+'</td><td>'+(x.cpr?rp(x.cpr):'–')+'</td><td>'+(x.roas?pc(x.roas)+'x':'–')+'</td><td>'+(x.ctr!=null?pc(x.ctr)+'%':'–')+'</td></tr>'}).join('')
+
+/* tren antar periode */
+var pts=H.concat([{l:pr||'Periode ini',spend:T.spend,res:T.res,rev:T.rev}]);
+$('trsec').classList.toggle('hide',pts.length<2);
+if(pts.length>=2){
+function bars(title,vals,fmt){var m=0;vals.forEach(function(v){if(v!=null&&v>m)m=v});if(!m)return '';
+return '<p class="ttl">'+title+'</p>'+vals.map(function(v,i){var p=pts[i],l=p.l||('Periode '+(i+1));
+return '<div class="rk"><span class="n" title="'+esc(l)+'">'+(i===pts.length-1?'<b>'+esc(l)+'</b>':esc(l))+'</span><span class="t"><i style="width:'+(v==null?0:Math.max(3,v/m*100))+'%"></i></span><span class="v">'+(v==null?'–':fmt(v))+'</span></div>'}).join('')}
+var cv=pts.map(function(p){return p.res>0?p.spend/p.res:null}),rv=pts.map(function(p){return p.rev>0&&p.spend>0?p.rev/p.spend:null});
+$('tr').innerHTML=bars('Biaya per hasil (makin rendah makin baik)',cv,rp)+(rv.some(function(v){return v!=null})?bars('ROAS (makin tinggi makin baik)',rv,function(v){return pc(v)+'x'}):'')}
+
+$('tb').innerHTML=R.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.plat)+'</td><td>'+rp(x.spend)+'</td><td>'+nf(x.res)+'</td><td'+(tg>0&&x.cpr&&x.cpr>tg?' class="dn"':'')+'>'+(x.cpr?rp(x.cpr):'–')+'</td><td>'+(x.roas?pc(x.roas)+'x':'–')+'</td><td>'+(x.ctr!=null?pc(x.ctr)+'%':'–')+'</td></tr>'}).join('')
 +'<tr><td><b>Total</b></td><td></td><td><b>'+rp(T.spend)+'</b></td><td><b>'+nf(T.res)+'</b></td><td><b>'+(cpr?rp(cpr):'–')+'</b></td><td><b>'+(roas?pc(roas)+'x':'–')+'</b></td><td><b>'+(ctr!=null?pc(ctr)+'%':'–')+'</b></td></tr>';
+
 var I=[];
 if(w.length>1){var b=w[0],z=w[w.length-1];I.push('<li class="ok"><b>'+esc(lb(b))+'</b> paling efisien: '+rp(b.cpr)+' per hasil. Pertimbangkan menambah budget di sini.</li>');
 if(z.cpr>b.cpr*1.5)I.push('<li class="wr"><b>'+esc(lb(z))+'</b> '+pc(z.cpr/b.cpr,1)+' kali lebih mahal dari yang terbaik ('+rp(z.cpr)+'). Cek materi dan targetnya, atau kurangi budget.</li>')}
@@ -210,83 +294,139 @@ if(multi){var pb=PK.filter(function(n){return P[n].res>0}).sort(function(a,b){re
 var boc=R.filter(function(x){return x.res===0&&x.spend>=Math.max(50000,T.spend*0.1)});
 boc.forEach(function(x){I.push('<li class="er"><b>'+esc(lb(x))+'</b> sudah memakai '+rp(x.spend)+' tanpa satu pun hasil. Pertimbangkan dimatikan atau diganti materinya.</li>')});
 R.filter(function(x){return x.rev>0&&x.roas<1&&x.spend>=50000}).forEach(function(x){I.push('<li class="er"><b>'+esc(lb(x))+'</b> ROAS '+pc(x.roas)+'x, omzetnya lebih kecil dari biaya iklan. Belum balik modal.</li>')});
-if(roas&&roas>=4)I.push('<li class="ok">ROAS keseluruhan '+pc(roas)+'x. Setiap Rp1 iklan menghasilkan sekitar Rp'+pc(roas,1)+' omzet (belum dikurangi modal barang).</li>');
+if(tg>0&&cpr){if(cpr<=tg)I.push('<li class="ok">Biaya per hasil keseluruhan '+rp(cpr)+', di bawah target '+rp(tg)+'.</li>');
+else I.push('<li class="wr">Biaya per hasil keseluruhan '+rp(cpr)+', di atas target '+rp(tg)+' ('+pc((cpr/tg-1)*100,0)+'% lebih mahal).</li>');
+var over=w.filter(function(x){return x.cpr>tg&&x.spend>=Math.max(20000,T.spend*0.05)}).slice(-3).reverse();
+over.forEach(function(x){I.push('<li class="wr"><b>'+esc(lb(x))+'</b> '+rp(x.cpr)+' per hasil, melewati target '+rp(tg)+'.</li>')})}
+if(net!=null){if(net<0)I.push('<li class="er">Setelah margin '+pc(mg,1)+'% dan biaya iklan, periode ini rugi sekitar '+rp(Math.abs(net))+'. ROAS '+pc(roas)+'x di bawah break-even '+pc(be)+'x.</li>');
+else I.push('<li class="ok">Untung bersih sekitar '+rp(net)+' setelah margin dan biaya iklan. ROAS '+pc(roas)+'x di atas break-even '+pc(be)+'x.</li>');
+if(net>=0&&roas<be*1.2)I.push('<li class="wr">ROAS hanya sedikit di atas break-even. Sedikit penurunan performa bisa membuat iklan rugi, jadi hati-hati menaikkan budget.</li>')}
+else if(roas&&roas>=4)I.push('<li class="ok">ROAS keseluruhan '+pc(roas)+'x. Setiap Rp1 iklan menghasilkan sekitar Rp'+pc(roas,1)+' omzet. Isi margin produk di atas untuk melihat untung bersihnya.</li>');
+if(hasCmp&&cpr&&pCpr){var cp=chg(cpr,pCpr);if(cp<=-10)I.push('<li class="ok">Biaya per hasil turun '+pc(Math.abs(cp),1)+'% dari periode sebelumnya ('+rp(pCpr)+' → '+rp(cpr)+').</li>');else if(cp>=10)I.push('<li class="wr">Biaya per hasil naik '+pc(cp,1)+'% dari periode sebelumnya ('+rp(pCpr)+' → '+rp(cpr)+'). Cek apa yang berubah: materi, target, atau persaingan.</li>')}
 if(hasImp&&ctr!=null&&ctr<1)I.push('<li class="wr">CTR keseluruhan '+pc(ctr)+'%, di bawah 1%. Gambar atau teks pembuka iklan mungkin kurang menarik perhatian.</li>');
 if(hasImp&&ctr!=null&&ctr>=1&&cpr&&T.clicks>T.res*8)I.push('<li class="wr">Banyak yang klik tapi sedikit yang chat atau membeli. Periksa halaman tujuan, harga, atau tombol WhatsApp-nya.</li>');
 if(!I.length)I.push('<li>Belum ada temuan khusus. Tambah data periode berikutnya untuk melihat tren.</li>');
 $('ins').innerHTML=I.join('');
-var kl=$('klien').value.trim()||'Klien',pr=$('periode').value.trim();
-var L=['Laporan iklan – '+kl+(pr?' ('+pr+')':''),'','Biaya iklan: '+rp(T.spend),'Hasil: '+nf(T.res)+(cpr?' (rata-rata '+rp(cpr)+' per hasil)':'')];
-if(hasRev)L.push('Omzet dari iklan: '+rp(T.rev)+' (ROAS '+pc(roas)+'x)');
-if(hasImp)L.push('Tayangan: '+nf(T.impr)+(ctr!=null?', CTR '+pc(ctr)+'%':''));
-if(multi){L.push('','Per platform:');PK.forEach(function(n){var q=P[n];L.push('- '+n+': biaya '+rp(q.spend)+', hasil '+nf(q.res)+(q.res>0?', '+rp(q.spend/q.res)+' per hasil':'')+(q.rev>0&&q.spend>0?', ROAS '+pc(q.rev/q.spend)+'x':''))})}
-if(w.length){L.push('','Kampanye terbaik: '+lb(w[0])+' ('+rp(w[0].cpr)+' per hasil)');if(w.length>1)L.push('Perlu diperbaiki: '+lb(w[w.length-1])+' ('+rp(w[w.length-1].cpr)+' per hasil)')}
-if(boc.length)L.push('Tanpa hasil: '+boc.map(lb).join(', '));
-L.push('','Rencana berikutnya: tambah budget ke kampanye terbaik dan perbaiki atau hentikan yang tidak efisien.');
+
+/* ringkasan */
+var X=TX[$('tpl').value]||TX.formal;
+var L=[X.h(kl,pr),'',X.sp+': '+rp(T.spend),X.rs+': '+nf(T.res)+(cpr?' ('+X.avg+' '+rp(cpr)+' '+X.per+')':'')];
+if(tg>0&&cpr)L.push(X.tg+': '+rp(tg)+' ('+(cpr<=tg?X.ok:X.no)+')');
+if(hasRev)L.push(X.rv+': '+rp(T.rev)+' (ROAS '+pc(roas)+'x)');
+if(net!=null)L.push(X.pf+': '+(net<0?'-':'')+rp(Math.abs(net))+' ('+X.be+' '+pc(be)+'x)');
+if(hasImp)L.push(X.im+': '+nf(T.impr)+(ctr!=null?', CTR '+pc(ctr)+'%':''));
+if(hasCmp&&cpr&&pCpr){var cq=chg(cpr,pCpr);L.push('',X.pv+': '+X.cpr+' '+(cq<0?X.dn:X.up)+' '+pc(Math.abs(cq),1)+'% ('+rp(pCpr)+' → '+rp(cpr)+')')}
+if(multi){L.push('',X.pl);PK.forEach(function(n){var q=P[n];L.push('- '+n+': '+X.bs+' '+rp(q.spend)+', '+X.hs+' '+nf(q.res)+(q.res>0?', '+rp(q.spend/q.res)+' '+X.per:'')+(q.rev>0&&q.spend>0?', ROAS '+pc(q.rev/q.spend)+'x':''))})}
+if(w.length){L.push('',X.bt+': '+lb(w[0])+' ('+rp(w[0].cpr)+' '+X.per+')');if(w.length>1)L.push(X.fx+': '+lb(w[w.length-1])+' ('+rp(w[w.length-1].cpr)+' '+X.per+')')}
+if(boc.length)L.push(X.nr+': '+boc.map(lb).join(', '));
+if(nt)L.push('',X.nt+': '+nt);
+L.push('',X.nx);
+var by=X.by(ag);if(by)L.push('',by);
 $('sum').value=L.join('\n');
 $('out').classList.remove('hide')}
-function show(){window._d={rows:ALL};$('files').textContent=FL.length?FL.join('; '):'Belum ada file';
-if(ALL.length){render(window._d);$('out').scrollIntoView({behavior:'smooth'})}else $('out').classList.add('hide')}
-function load(t,fn,pl){$('msg').textContent='';if(FL.some(function(x){return x.indexOf(fn+' (')===0})){$('msg').textContent=fn+' sudah dimasukkan. Klik Kosongkan kalau mau mengulang.';return}try{var r=parse(t,pl||$('plat').value);ALL=ALL.concat(r.rows);FL.push(fn+' ('+r.plat+', '+r.rows.length+' baris)');show()}catch(e){$('msg').textContent=fn+': '+e.message}}
+
+function show(quiet){window._d={rows:ALL,hist:HIST};$('files').textContent=FL.length?FL.join('; '):'Belum ada file';
+if(ALL.length){render(window._d);if(!quiet)$('out').scrollIntoView({behavior:'smooth'})}else $('out').classList.add('hide')}
+function load(t,fn,pl){$('msg').textContent='';if(FL.some(function(x){return x.indexOf(fn+' (')===0})){$('msg').textContent=fn+' sudah dimasukkan. Klik Kosongkan kalau mau mengulang.';return}
+try{var r=parse(t,pl||$('plat').value);ALL=ALL.concat(r.rows);FL.push(fn+' ('+r.plat+', '+r.rows.length+' baris)');show()}catch(e){$('msg').textContent=fn+': '+e.message}}
 $('file').addEventListener('change',function(e){[].slice.call(e.target.files).forEach(function(f){var r=new FileReader();r.onload=function(){load(String(r.result),f.name)};r.onerror=function(){$('msg').textContent='File '+f.name+' tidak bisa dibaca. Coba pilih ulang.'};r.readAsText(f)});e.target.value=''});
 $('clr').addEventListener('click',function(){ALL=[];FL=[];$('msg').textContent='';show()});
 $('demo').addEventListener('click',function(){ALL=[];FL=[];
 load('Campaign name,Amount spent (IDR),Impressions,Reach,Link clicks,Results\nPromo Atap Spandek,185000,24100,15800,412,38\nVideo Proyek Terpasang,140000,18700,12400,255,19\nBrand Awareness,60000,22000,17500,70,0\n','contoh-meta.csv','Meta Ads');
 load('Laporan Iklan Shopee\nPeriode,01-12-2026 - 07-12-2026\nNama Iklan,Biaya,Dilihat,Jumlah Klik,Pesanan,Omzet Penjualan\nIklan Produk Atap Spandek,250000,41000,980,22,6600000\nIklan Pencarian Talang Air,120000,15500,310,6,1380000\nIklan Toko,80000,22000,150,0,0\n','contoh-shopee.csv','Shopee Ads')});
-['klien','periode'].forEach(function(id){$(id).addEventListener('input',function(){if(window._d)render(window._d)})});
+['klien','periode','agensi','tcpr','marg','note'].forEach(function(id){$(id).addEventListener('input',function(){if(window._d&&ALL.length)render(window._d)})});
+$('tpl').addEventListener('change',function(){if(window._d&&ALL.length)render(window._d)});
 $('copy').addEventListener('click',function(){var t=$('sum');t.select();var ok=false;
 try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value);ok=true}else ok=document.execCommand('copy')}catch(e){ok=false}
 $('cm').textContent=ok?'Tersalin.':'Tidak bisa menyalin otomatis. Teks sudah terpilih, tekan salin secara manual.'});
+$('wa').addEventListener('click',function(){var t=$('sum').value;if(!t)return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});
+$('pdf').addEventListener('click',function(){window.print()});
+$('png').addEventListener('click',function(){var x=$('xm');
+if(!window.html2canvas){x.textContent='Fitur gambar belum termuat. Cek koneksi lalu muat ulang halaman.';return}
+x.textContent='Membuat gambar...';document.body.classList.add('snap');
+window.html2canvas($('cap'),{backgroundColor:getComputedStyle(document.body).backgroundColor,scale:2,useCORS:true}).then(function(cv){
+document.body.classList.remove('snap');var a=document.createElement('a');a.download='laporan-iklan.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();x.textContent='Gambar diunduh.'})
+.catch(function(){document.body.classList.remove('snap');x.textContent='Gagal membuat gambar. Pakai Unduh PDF sebagai gantinya.'})});
 
-/* ===== Supabase: ISI dua baris ini (Project Settings > API) ===== */
+/* ===== Supabase ===== */
 var SB_URL='https://ptbiamxfyexmrnulmayz.supabase.co',SB_KEY='sb_publishable_8D_k_1vkVBmqM6_rMVIn7Q_7edurVWD';
 var sb=null,me=null,CL=[],HM={},tok=new URLSearchParams(location.search).get('r');
 function say(i,t){$(i).textContent=t}
 function fromDb(r){return {n:r.campaign,plat:r.platform||'Lainnya',spend:+r.spend,impr:+r.impressions,reach:+r.reach,clicks:+r.clicks,res:+r.results,rev:+r.revenue||0}}
-function mk(rows){return {rows:rows.map(fromDb)}}
+function mk(rows){return rows.map(fromDb)}
 function link(t){return location.origin+location.pathname+'?r='+t}
 function ctxt(t){try{if(navigator.clipboard){navigator.clipboard.writeText(t);return true}}catch(e){}return false}
+function tgl(d){return new Date(d).toLocaleDateString('id-ID')}
+function toHist(list){return (list||[]).map(function(p){var t={l:p.period_label||'',spend:0,res:0,rev:0};(p.report_rows||[]).forEach(function(x){t.spend+=(+x.spend||0);t.res+=(+x.results||0);t.rev+=(+x.revenue||0)});return t})}
 var okCfg=window.supabase&&SB_URL.indexOf('ISI_')<0&&SB_KEY.indexOf('ISI_')<0;
 if(okCfg)sb=window.supabase.createClient(SB_URL,SB_KEY);
+function clientByName(){var nm=$('klien').value.trim().toLowerCase();return CL.filter(function(x){return x.name.toLowerCase()===nm})[0]}
+function pullHist(){if(!sb||!me)return;var c=clientByName();
+if(!c){HIST=[];if(ALL.length)show(true);return}
+sb.from('reports').select('period_label,created_at,report_rows(spend,results,revenue)').eq('client_id',c.id).order('created_at',{ascending:false}).limit(8).then(function(r){HIST=r.error?[]:toHist(r.data).reverse();if(ALL.length)show(true)})}
 function authUI(){var li=!!me;$('auth').classList.toggle('hide',li);$('bar').classList.toggle('hide',!li);
  if(li){$('bar').innerHTML='<span>'+esc(me.email)+'</span><button class="alt" id="lo" type="button">Keluar</button>';$('lo').onclick=function(){sb.auth.signOut()};loadClients();loadHist()}
- else{$('hist').classList.add('hide')}}
+ else{$('hist').classList.add('hide');$('clsec').classList.add('hide');CL=[];HIST=[]}}
 function cred(fn,reg){var e=$('em').value.trim(),p=$('pw').value;if(!e||p.length<6){say('am','Isi email dan password (minimal 6 karakter).');return}
  say('am','Memproses...');fn(e,p).then(function(r){if(r.error){say('am',r.error.message);return}say('am',reg&&!r.data.session?'Cek email untuk konfirmasi, lalu masuk.':'')})}
-function loadClients(){sb.from('clients').select('id,name').order('name').then(function(r){CL=r.data||[];$('cl').innerHTML=CL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('')})}
-function loadHist(){sb.from('reports').select('id,period_label,created_at,share_token,clients(name)').order('created_at',{ascending:false}).limit(30).then(function(r){
+function loadClients(){sb.from('clients').select('id,name,target_cpr,margin_pct,reports(id,period_label,created_at)').order('name').then(function(r){
+ if(r.error){say('hs','Gagal memuat klien: '+r.error.message+'. Sudah menjalankan supabase-setup.sql terbaru?');return}
+ CL=r.data||[];$('cl').innerHTML=CL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');
+ $('clsec').classList.toggle('hide',!CL.length);
+ $('cll').innerHTML=CL.map(function(c){var rs=(c.reports||[]).slice().sort(function(a,b){return a.created_at<b.created_at?1:-1}),last=rs[0];
+  return '<div class="hrow" data-cid="'+c.id+'"><div><b>'+esc(c.name)+'</b><br><span class="hint">'+rs.length+' laporan'+(last?', terakhir: '+esc(last.period_label||'tanpa periode')+' ('+tgl(last.created_at)+')':'')+(c.target_cpr>0?', target '+rp(c.target_cpr):'')+(c.margin_pct>0?', margin '+pc(+c.margin_pct,1)+'%':'')+'</span></div><div class="hb"><button class="alt" data-a="pakai" aria-label="Pakai pengaturan klien '+esc(c.name)+'">Pakai klien ini</button>'+(last?'<button class="alt" data-a="terakhir" data-r="'+last.id+'" aria-label="Buka laporan terakhir '+esc(c.name)+'">Laporan terakhir</button>':'')+'</div></div>'}).join('')})}
+function loadHist(){sb.from('reports').select('id,period_label,created_at,share_token,share_expires_at,clients(name)').order('created_at',{ascending:false}).limit(30).then(function(r){
  var L=r.data||[];HM={};L.forEach(function(x){HM[x.id]=x});$('hist').classList.toggle('hide',!L.length);
- $('hl').innerHTML=L.map(function(x){return '<div class="hrow" data-id="'+x.id+'"><div><b>'+esc(x.clients?x.clients.name:'-')+'</b><br><span class="hint">'+esc(x.period_label||'tanpa periode')+', '+new Date(x.created_at).toLocaleDateString('id-ID')+'</span></div><div class="hb"><button class="alt" data-a="buka">Buka</button><button class="alt" data-a="share">'+(x.share_token?'Salin tautan':'Bagikan')+'</button>'+(x.share_token?'<button class="alt" data-a="cabut">Cabut tautan</button>':'')+'<button class="alt" data-a="hapus">Hapus</button></div></div>'}).join('')})}
+ $('hl').innerHTML=L.map(function(x){var nm=x.clients?x.clients.name:'-',sh=!!x.share_token,ex=sh&&x.share_expires_at&&new Date(x.share_expires_at)<=new Date(),info=sh?(ex?'tautan kedaluwarsa':(x.share_expires_at?'tautan berlaku sampai '+tgl(x.share_expires_at):'tautan tanpa batas waktu')):'';
+  return '<div class="hrow" data-id="'+x.id+'"><div><b>'+esc(nm)+'</b><br><span class="hint">'+esc(x.period_label||'tanpa periode')+', '+tgl(x.created_at)+(info?' · '+info:'')+'</span></div><div class="hb"><button class="alt" data-a="buka" aria-label="Buka laporan '+esc(nm)+'">Buka</button><button class="alt" data-a="'+(sh&&!ex?'salin':'share')+'" aria-label="'+(sh&&!ex?'Salin tautan':'Bagikan')+' laporan '+esc(nm)+'">'+(sh?(ex?'Bagikan ulang':'Salin tautan'):'Bagikan')+'</button>'+(sh?'<button class="alt" data-a="cabut" aria-label="Cabut tautan laporan '+esc(nm)+'">Cabut tautan</button>':'')+'<button class="alt" data-a="hapus" aria-label="Hapus laporan '+esc(nm)+'">Hapus</button></div></div>'}).join('')})}
+function openReport(id){
+ sb.from('reports').select('id,client_id,period_label,note,agency,created_at,clients(name,target_cpr,margin_pct)').eq('id',id).single().then(function(m){
+  if(m.error){say('hs',m.error.message);return}var x=m.data;
+  Promise.all([sb.from('report_rows').select('*').eq('report_id',id).order('id'),
+   sb.from('reports').select('period_label,created_at,report_rows(spend,results,revenue)').eq('client_id',x.client_id).lt('created_at',x.created_at).order('created_at',{ascending:false}).limit(8)]).then(function(a){
+   if(a[0].error){say('hs',a[0].error.message);return}
+   var c=x.clients||{};
+   $('klien').value=c.name||'';$('periode').value=x.period_label||'';$('agensi').value=x.agency||'';$('note').value=x.note||'';
+   $('tcpr').value=c.target_cpr>0?c.target_cpr:'';$('marg').value=c.margin_pct>0?c.margin_pct:'';
+   HIST=a[1].error?[]:toHist(a[1].data).reverse();ALL=mk(a[0].data);FL=['Laporan tersimpan'];show()})})}
 function pubLoad(){document.body.classList.add('pubmode');var h=document.querySelector('.top h1'),sb2=document.querySelector('.top .sub');
- function bad(){h.textContent='Tautan tidak berlaku';sb2.textContent='Tautan ini sudah dicabut atau salah. Minta tautan baru ke pembuat laporan.'}
+ function bad(){h.textContent='Tautan tidak berlaku';sb2.textContent='Tautan ini sudah dicabut, kedaluwarsa, atau salah. Minta tautan baru ke pembuat laporan.'}
  if(!sb){bad();return}
  sb.rpc('get_shared_report',{p_token:tok}).then(function(r){var d=r.data;if(r.error||!d){bad();return}
-  $('klien').value=d.client;$('periode').value=d.period||'';h.textContent='Laporan iklan '+d.client;sb2.textContent=d.period||'';window._d=mk(d.rows);render(window._d)})}
+  $('klien').value=d.client;$('periode').value=d.period||'';$('agensi').value=d.agency||'';$('note').value=d.note||'';
+  $('tcpr').value=d.target_cpr>0?d.target_cpr:'';$('marg').value=d.margin_pct>0?d.margin_pct:'';
+  h.textContent='Laporan iklan '+d.client;sb2.textContent=(d.agency?d.agency+' · ':'')+(d.period||'');
+  ALL=mk(d.rows);HIST=d.hist||[];show(true)})}
 if(tok)pubLoad();
 else if(!sb){$('auth').classList.remove('hide');say('am','Supabase belum dikonfigurasi. Isi SB_URL dan SB_KEY di index.html.');$('li').disabled=$('su').disabled=true}
 else{
  $('klien').setAttribute('list','cl');
+ $('klien').addEventListener('change',function(){var c=clientByName();if(c){$('tcpr').value=c.target_cpr>0?c.target_cpr:'';$('marg').value=c.margin_pct>0?c.margin_pct:''}pullHist();if(window._d&&ALL.length)render(window._d)});
  sb.auth.onAuthStateChange(function(_e,s){me=s?s.user:null;authUI()});
  $('li').onclick=function(){cred(function(e,p){return sb.auth.signInWithPassword({email:e,password:p})})};
  $('su').onclick=function(){cred(function(e,p){return sb.auth.signUp({email:e,password:p})},true)};
  $('save').onclick=function(){
   if(!me){say('sl','Masuk dulu untuk menyimpan laporan.');$('auth').classList.remove('hide');$('auth').scrollIntoView({behavior:'smooth'});return}
-  var nm=$('klien').value.trim(),d=window._d;if(!nm){say('sl','Isi nama klien dulu.');return}if(!d)return;
+  var nm=$('klien').value.trim(),d=window._d;if(!nm){say('sl','Isi nama klien dulu.');return}if(!d||!d.rows.length)return;
+  var tc=Math.round(num($('tcpr').value))||0,mg=Math.min(100,Math.max(0,num($('marg').value)))||0;
   $('save').disabled=true;say('sl','Menyimpan...');
-  var c=CL.filter(function(x){return x.name.toLowerCase()===nm.toLowerCase()})[0];
-  var gc=c?Promise.resolve(c.id):sb.from('clients').insert({name:nm}).select('id').single().then(function(r){if(r.error)throw r.error;return r.data.id});
-  gc.then(function(cid){return sb.from('reports').insert({client_id:cid,period_label:$('periode').value.trim()}).select('id').single()})
+  var c=clientByName();
+  var gc=c?sb.from('clients').update({target_cpr:tc,margin_pct:mg}).eq('id',c.id).then(function(r){if(r.error)throw r.error;return c.id}):sb.from('clients').insert({name:nm,target_cpr:tc,margin_pct:mg}).select('id').single().then(function(r){if(r.error)throw r.error;return r.data.id});
+  gc.then(function(cid){return sb.from('reports').insert({client_id:cid,period_label:$('periode').value.trim(),note:$('note').value.trim(),agency:$('agensi').value.trim()}).select('id').single()})
   .then(function(r){if(r.error)throw r.error;var id=r.data.id;
    return sb.from('report_rows').insert(d.rows.map(function(x){return {report_id:id,platform:x.plat||'',revenue:Math.round(x.rev||0),campaign:x.n,spend:Math.round(x.spend),impressions:Math.round(x.impr),reach:Math.round(x.reach),clicks:Math.round(x.clicks),results:Math.round(x.res)}})).then(function(q){if(q.error){sb.from('reports').delete().eq('id',id).then(function(){});throw q.error}})})
   .then(function(){say('sl','Laporan tersimpan.');loadClients();loadHist()})
   .catch(function(e){say('sl','Gagal menyimpan: '+(e.message||e))})
   .then(function(){$('save').disabled=false})};
+ $('cll').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),cid=b.closest('.hrow').getAttribute('data-cid');
+  if(a==='terakhir'){openReport(b.getAttribute('data-r'))}
+  else if(a==='pakai'){var c=CL.filter(function(x){return x.id===cid})[0];if(!c)return;$('klien').value=c.name;$('tcpr').value=c.target_cpr>0?c.target_cpr:'';$('marg').value=c.margin_pct>0?c.margin_pct:'';pullHist();$('up').scrollIntoView({behavior:'smooth'})}};
  $('hl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var id=b.closest('.hrow').getAttribute('data-id'),a=b.getAttribute('data-a'),x=HM[id];
-  if(a==='buka'){sb.from('report_rows').select('*').eq('report_id',id).order('id').then(function(r){if(r.error){say('hs',r.error.message);return}
-   $('klien').value=x.clients?x.clients.name:'';$('periode').value=x.period_label||'';window._d=mk(r.data);ALL=window._d.rows.slice();FL=['Laporan tersimpan'];$('files').textContent=FL.join('; ');render(window._d);$('out').scrollIntoView({behavior:'smooth'})})}
-  else if(a==='share'){sb.rpc('share_report',{p_id:id}).then(function(r){if(r.error){say('hs',r.error.message);return}var u=link(r.data);say('hs',(ctxt(u)?'Tautan disalin: ':'Tautan: ')+u);loadHist()})}
+  if(a==='buka'){openReport(id)}
+  else if(a==='salin'){var u0=link(x.share_token);say('hs',(ctxt(u0)?'Tautan disalin: ':'Tautan: ')+u0)}
+  else if(a==='share'){var dy=+$('exp').value;sb.rpc('share_report',{p_id:id,p_days:dy>0?dy:null}).then(function(r){if(r.error){say('hs',r.error.message);return}var u=link(r.data);say('hs',(ctxt(u)?'Tautan disalin: ':'Tautan: ')+u);loadHist()})}
   else if(a==='cabut'){sb.rpc('unshare_report',{p_id:id}).then(function(r){say('hs',r.error?r.error.message:'Tautan dicabut.');loadHist()})}
-  else if(a==='hapus'){if(!confirm('Hapus laporan ini?'))return;sb.from('reports').delete().eq('id',id).then(function(r){say('hs',r.error?r.error.message:'Laporan dihapus.');loadHist()})}}
+  else if(a==='hapus'){if(!confirm('Hapus laporan ini?'))return;sb.from('reports').delete().eq('id',id).then(function(r){say('hs',r.error?r.error.message:'Laporan dihapus.');loadHist();loadClients()})}}
 }
 })();
 </script>
