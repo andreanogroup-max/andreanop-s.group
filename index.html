@@ -101,38 +101,57 @@ body.snap .hero .big{color:#4b2fd6;background:none;-webkit-text-fill-color:#4b2f
 body.boot .top,body.boot main,body.boot #gate{display:none!important}
 body.gate .top,body.gate main{display:none}
 body.gate #gate{display:flex}
-#gate{position:relative;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(900px 520px at 88% -10%,rgba(138,108,255,.6),transparent 60%),radial-gradient(720px 440px at -8% 112%,rgba(255,200,61,.3),transparent 60%),var(--topbg);color:#fff;overflow:hidden}
-.gin{position:relative;z-index:1;width:100%;max-width:960px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
-.gl .logo{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:20px;margin-bottom:30px}
-.gl .logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun)}
-.gl h1{font-size:clamp(40px,6.4vw,68px);max-width:11ch;margin-bottom:16px}
-.gl p{color:#cfc8ff;font-size:17px;max-width:36ch;margin:0}
-.gc{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 34px 80px -34px rgba(0,0,0,.65)}
-.gc h2{margin:0 0 4px;font-size:28px}.gc h2::before{display:none}
-.gc .sb{margin:0 0 20px;color:var(--mut);font-size:14px}
-.gc .fld{margin-bottom:14px}
-.gc .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.gc .btns button{padding:13px 18px}
-.pwb{position:relative}.pwb input{padding-right:78px}
-.pwb button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 12px;font-size:12px;background:var(--tint1);color:var(--brand)}
-#am{display:block;min-height:1.3em;margin:12px 0 0;font-size:13.5px;font-weight:500;color:var(--bad)}
-.gbars{position:absolute;right:-30px;bottom:-14px;width:min(620px,95vw);opacity:.2;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.gbars rect{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.gbars rect:nth-child(2){animation-delay:.08s}.gbars rect:nth-child(3){animation-delay:.16s}.gbars rect:nth-child(4){animation-delay:.24s}.gbars rect:nth-child(5){animation-delay:.32s}}
-@keyframes grow{from{transform:scaleY(.04);opacity:0}}
-@media (max-width:760px){.gin{grid-template-columns:1fr;gap:30px}.gl h1{max-width:none}.gc{padding:24px}}
+#gate{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 28px) 22px calc(env(safe-area-inset-bottom,0px) + 28px);background:#0b0820;color:#fff;overflow:hidden}
+#gate::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 42% at 78% 16%,rgba(124,92,255,.8),transparent 70%),radial-gradient(34% 36% at 10% 90%,rgba(255,200,61,.4),transparent 70%),radial-gradient(30% 32% at 58% 62%,rgba(224,69,123,.3),transparent 70%)}
+#gate::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 62% at 50% 46%,#000,transparent 82%);mask-image:radial-gradient(70% 62% at 50% 46%,#000,transparent 82%)}
+.gin{position:relative;width:100%;max-width:1000px;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+.gl .logo{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em;margin-bottom:34px}
+.gl .logo i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffd666,#ffb81f);box-shadow:0 10px 26px -8px rgba(255,200,61,.7)}
+.gl h1{font-size:clamp(42px,6.6vw,74px);max-width:9.5ch;margin:0 0 18px;line-height:1}
+.gl h1 em{font-style:normal;background:linear-gradient(100deg,#ffd666,#ff8fb1 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gl p{color:#cfc8ff;font-size:17.5px;max-width:34ch;margin:0}
+.gc{position:relative;border-radius:26px;padding:32px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);box-shadow:0 40px 90px -40px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22);color:#fff}
+.gc h2{margin:0 0 6px;font-size:30px}.gc h2::before{display:none}
+.gc .sb{margin:0 0 24px;color:#cfc8ff;font-size:14.5px}
+.gc .fld{margin-bottom:16px}
+.gc .fld label{color:#cfc8ff;font-weight:600;letter-spacing:.01em}
+.ipt{position:relative}
+.ipt>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.65;pointer-events:none}
+.gc .fld input{padding:14px 16px 14px 46px;background:rgba(10,8,32,.55);border:1.5px solid rgba(255,255,255,.16);color:#fff;border-radius:13px;transition:border-color .15s,box-shadow .15s}
+.gc .fld input::placeholder{color:rgba(255,255,255,.38)}
+.gc .fld input:focus{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,200,61,.16);outline:0}
+.gc .pwb input{padding-right:84px}
+.gc .pwb button{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:6px 12px;font-size:12px;background:rgba(255,255,255,.1);color:#e6e1ff;border-radius:9px}
+.gc .btns{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
+.gc .btns button{padding:14px 18px;border-radius:13px;font-size:15px}
+.gc #li{position:relative;overflow:hidden;background:linear-gradient(135deg,#8a6cff,#5b3df0);box-shadow:0 14px 30px -12px rgba(110,80,255,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.gc #li::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.gc #li:hover::after{transform:translateX(120%)}
+.gc #su{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.24)}
+.gc #su:hover{background:rgba(255,255,255,.14)}
+#am{display:block;min-height:1.4em;margin:14px 0 0;font-size:13.5px;font-weight:500;color:#ffd0c8}
+#am.er{color:#ff9d8f}#am.ok{color:#7ff0e4}
+.gsafe{display:flex;gap:8px;align-items:center;margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#b9b3e6}
+.gsafe svg{flex:none;width:15px;height:15px;opacity:.8}
+.gfoot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);text-align:center;font-size:12px;color:rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:no-preference){#gate::before{animation:drift 20s ease-in-out infinite alternate}.gc{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.gl{animation:rise .7s .08s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes drift{to{transform:translate3d(-3%,2.5%,0) scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:820px){.gin{grid-template-columns:1fr;gap:34px}.gl h1{max-width:none}.gc{padding:26px}.gfoot{position:static;margin-top:28px}}
 .pubmode #up,.pubmode #bar,.pubmode #hist,.pubmode #clsec,.pubmode #save,.pubmode #sl,.pubmode #wa,.pubmode #tplw,.pubmode .steps{display:none!important}
 @media (max-width:640px){.authrow{grid-template-columns:1fr}.deco{display:none}.setup{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.rk{grid-template-columns:1fr auto}.rk .t{grid-column:1/3;order:3}.top{padding-bottom:76px}}
 @media print{.noprint,.top{display:none!important}#chead{display:block}main{margin-top:0}body{background:#fff;color:#000}:root{--bg:#fff;--surf:#fff;--ink:#000;--mut:#444;--line:#bbb}.hero,.rank,.tw{box-shadow:none}.hero .big{color:#4b2fd6;background:none;-webkit-text-fill-color:#4b2fd6}}
 </style>
 </head>
 <body class="boot">
-<div id="gate"><svg class="gbars" aria-hidden="true" viewBox="0 0 300 200"><rect x="14" y="128" width="34" height="58" rx="8" fill="#8a6cff"/><rect x="62" y="98" width="34" height="88" rx="8" fill="#8a6cff"/><rect x="110" y="112" width="34" height="74" rx="8" fill="#8a6cff"/><rect x="158" y="64" width="34" height="122" rx="8" fill="#ffc83d"/><rect x="206" y="34" width="34" height="152" rx="8" fill="#ffc83d"/></svg>
-<div class="gin"><div class="gl"><div class="logo"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1646" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L9 12 L13 15 L20 5"/></svg></i>Laporan Iklan</div><h1>Laporan iklan, siap kirim.</h1><p>Dari CSV Meta, TikTok, Google, Shopee, dan Tokopedia jadi laporan rapi untuk klien dalam hitungan detik.</p></div>
-<form class="gc" id="gf" novalidate><h2>Masuk</h2><p class="sb">Masuk atau daftar untuk mulai membuat laporan.</p>
-<div class="fld"><label for="em">Email</label><input type="email" id="em" autocomplete="email" inputmode="email" placeholder="nama@email.com"></div>
-<div class="fld"><label for="pw">Password</label><div class="pwb"><input type="password" id="pw" autocomplete="current-password" placeholder="Minimal 6 karakter"><button type="button" id="pwt" aria-label="Tampilkan password">Lihat</button></div></div>
-<div class="btns"><button id="li" type="submit">Masuk</button><button id="su" type="button" class="alt">Daftar</button></div>
-<span id="am" role="alert"></span></form></div></div>
+<div id="gate"><div class="gin"><div class="gl"><div class="logo"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1646" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L9 12 L13 15 L20 5"/></svg></i>Laporan Iklan</div><h1>Laporan iklan, <em>siap kirim.</em></h1><p>Dari CSV berbagai platform jadi laporan rapi untuk klien dalam hitungan detik.</p></div>
+<form class="gc" id="gf" novalidate><h2>Selamat datang</h2><p class="sb">Masuk atau daftar untuk mulai.</p>
+<div class="fld"><label for="em">Email</label><div class="ipt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg><input type="email" id="em" autocomplete="email" inputmode="email" placeholder="nama@email.com"></div></div>
+<div class="fld"><label for="pw">Password</label><div class="ipt pwb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input type="password" id="pw" autocomplete="current-password" placeholder="Minimal 6 karakter"><button type="button" id="pwt" aria-label="Tampilkan password">Lihat</button></div></div>
+<div class="btns"><button id="li" type="submit">Masuk</button><button id="su" type="button">Daftar</button></div>
+<span id="am" role="alert"></span>
+<div class="gsafe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.500 7-10V6z"/></svg>Datamu hanya bisa dilihat oleh akunmu sendiri.</div></form></div>
+<div class="gfoot">© 2026 Laporan Iklan</div></div>
 <header class="top"><svg class="deco" aria-hidden="true" viewBox="0 0 300 200"><rect x="14" y="128" width="34" height="58" rx="8" fill="#8a6cff"/><rect x="62" y="98" width="34" height="88" rx="8" fill="#8a6cff"/><rect x="110" y="112" width="34" height="74" rx="8" fill="#8a6cff"/><rect x="158" y="64" width="34" height="122" rx="8" fill="#ffc83d"/><rect x="206" y="34" width="34" height="152" rx="8" fill="#ffc83d"/><path d="M31 110 L79 80 L127 94 L175 46 L223 16 L262 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="8" r="8" fill="#fff"/></svg><div class="in"><h1>Laporan iklan yang siap kirim ke klien</h1><p class="sub">Unggah CSV dari Meta, TikTok, Google, Shopee, atau Tokopedia. Biaya per hasil, ROAS, untung bersih, tren antar periode, dan ringkasan WhatsApp langsung jadi. CSV diproses di browsermu. Data baru tersimpan di server kalau kamu masuk dan menekan Simpan laporan.</p><ol class="steps"><li><b>1</b>Ekspor CSV</li><li><b>2</b>Unggah di sini</li><li><b>3</b>Kirim ke klien</li></ol></div></header>
 <main>
 
@@ -395,8 +414,14 @@ function authUI(){var li=!!me;document.body.classList.remove('boot');document.bo
  if(li){$('bar').innerHTML='<span>'+esc(me.email)+'</span><button class="alt" id="lo" type="button">Keluar</button>';$('lo').onclick=function(){sb.auth.signOut()};loadClients();loadHist()}
  else{$('hist').classList.add('hide');$('clsec').classList.add('hide');CL=[];HIST=[]}}
 function nice(m){m=String(m||'');if(/invalid login/i.test(m))return 'Email atau password salah.';if(/not confirmed/i.test(m))return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';if(/already.*registered/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk.';if(/rate limit|too many/i.test(m))return 'Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.';if(/valid email|invalid.*email/i.test(m))return 'Format email belum benar.';return m}
-function cred(fn,reg){var e=$('em').value.trim(),p=$('pw').value;if(!e||p.length<6){say('am','Isi email dan password (minimal 6 karakter).');return}
- say('am','Memproses...');fn(e,p).then(function(r){if(r.error){say('am',nice(r.error.message));return}say('am',reg&&!r.data.session?'Cek email untuk konfirmasi, lalu masuk.':'')})}
+function cred(fn,reg){var e=$('em').value.trim(),p=$('pw').value,m=$('am');
+ function msg(t,k){m.textContent=t;m.className=k||''}
+ function busy(b){$('li').disabled=b;$('su').disabled=b}
+ if(!e||p.length<6){msg('Isi email dan password (minimal 6 karakter).','er');return}
+ msg('Memproses...','');busy(true);
+ fn(e,p).then(function(r){busy(false);
+  if(r.error){msg(nice(r.error.message),'er');return}
+  msg(reg&&!r.data.session?'Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.':'','ok')},function(){busy(false);msg('Koneksi bermasalah. Coba lagi.','er')})}
 function loadClients(){sb.from('clients').select('id,name,target_cpr,margin_pct,reports(id,period_label,created_at)').order('name').then(function(r){
  if(r.error){say('hs','Gagal memuat klien: '+r.error.message+'. Sudah menjalankan supabase-setup.sql terbaru?');return}
  CL=r.data||[];$('cl').innerHTML=CL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');
@@ -428,7 +453,7 @@ function pubLoad(){document.body.classList.add('pubmode');var h=document.querySe
 setTimeout(function(){if(document.body.classList.contains('boot')&&!tok){document.body.classList.remove('boot');document.body.classList.add('gate')}},4000);
 $('pwt').addEventListener('click',function(){var p=$('pw'),h=p.type==='password';p.type=h?'text':'password';$('pwt').textContent=h?'Sembunyi':'Lihat';$('pwt').setAttribute('aria-label',h?'Sembunyikan password':'Tampilkan password')});
 if(tok){document.body.classList.remove('boot');pubLoad()}
-else if(!sb){document.body.classList.remove('boot');say('am','Supabase belum dikonfigurasi. Isi SB_URL dan SB_KEY di index.html.');$('li').disabled=$('su').disabled=true}
+else if(!sb){document.body.classList.remove('boot');if(SB_URL.indexOf('ISI_')<0){document.body.classList.add('gate');say('am','Layanan login gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');$('am').className='er'}else say('am','Supabase belum dikonfigurasi. Isi SB_URL dan SB_KEY di index.html.');$('li').disabled=$('su').disabled=true}
 else{
  $('klien').setAttribute('list','cl');
  $('klien').addEventListener('change',function(){var c=clientByName();if(c){$('tcpr').value=c.target_cpr>0?c.target_cpr:'';$('marg').value=c.margin_pct>0?c.margin_pct:''}pullHist();if(window._d&&ALL.length)render(window._d)});
