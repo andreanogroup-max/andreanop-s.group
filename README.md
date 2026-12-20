@@ -1,1 +1,0 @@
-# andreanop-s.group
